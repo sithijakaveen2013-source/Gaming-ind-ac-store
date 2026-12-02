@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMING IND - Free Fire Account Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff4500;
+            --primary-glow: #ff6b00;
+            --bg-dark: #0a0a0c;
+            --card-bg: #141419;
+            --text-light: #f0f0f5;
+            --accent-green: #00ff88;
+            --accent-blue: #00c3ff;
+            --accent-yellow: #ffcc00;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); }
+        
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(10, 10, 12, 0.95);
+            border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+        .nav-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .nav-btns button {
+            background: transparent; border: 1px solid var(--primary); color: #fff;
+            padding: 8px 16px; font-weight: 700; cursor: pointer; border-radius: 4px; transition: 0.3s;
+        }
+        .nav-btns button:hover { background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+
+        .user-status { color: var(--accent-green); font-weight: bold; margin-right: 10px; font-size: 14px; display: none; }
+
+        .hero {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(10,10,12,1)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') center/cover;
+        }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: 42px; color: #fff; text-shadow: 0 0 15px var(--primary); }
+        .hero p { font-size: 18px; margin: 15px 0 25px; color: #ccc; }
+        .cta-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-main { background: var(--primary); color: #fff; padding: 12px 28px; font-size: 18px; font-weight: 700; border: none; cursor: pointer; border-radius: 5px; box-shadow: 0 0 15px var(--primary); }
+        .btn-sec { background: transparent; border: 2px solid var(--accent-green); color: var(--accent-green); padding: 12px 28px; font-size: 18px; font-weight: 700; cursor: pointer; border-radius: 5px; }
+        .btn-sec:hover { background: var(--accent-green); color: #000; box-shadow: 0 0 15px var(--accent-green); }
+
+        .payment-banner {
+            background: #111116;
+            border: 1px solid #252530;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0 40px;
+            text-align: center;
+        }
+        .payment-banner h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-yellow);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .payment-chip {
+            background: #1c1c24;
+            border: 1px solid #333;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border: 1px solid #222; border-radius: 8px; overflow: hidden; position: relative; transition: 0.3s; }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 5px 20px rgba(255,69,0,0.3); }
+        .card-img-gallery { width: 100%; height: 200px; background: #222; display: flex; flex-direction: column; position: relative; }
+        .main-img { width: 100%; height: 140px; background-size: cover; background-position: center; }
+        .thumb-bar { display: flex; height: 60px; border-top: 1px solid #333; }
+        .thumb { flex: 1; background-size: cover; background-position: center; cursor: pointer; border-right: 1px solid #222; opacity: 0.7; transition: 0.2s; }
+        .thumb:hover { opacity: 1; border: 1px solid var(--primary); }
+        .card-body { padding: 20px; }
+        .card-title { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 10px; }
+        .price { font-size: 22px; color: var(--accent-green); font-weight: 700; margin: 10px 0; }
+        .buy-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 10px; font-weight: 700; cursor: pointer; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; margin-top: 10px; }
+
+        .sold-out-badge {
+            position: absolute; top: 10px; right: 10px;
+            background: #ff3333; color: #fff; font-family: 'Orbitron', sans-serif;
+            font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255,51,51,0.8); z-index: 5;
+        }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: var(--card-bg); border: 2px solid var(--primary); width: 90%; max-width: 550px; max-height: 90vh; overflow-y: auto; border-radius: 8px; padding: 30px; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; color: #fff; cursor: pointer; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; background: #0a0a0c; border: 1px solid #333; color: #fff; border-radius: 4px; }
+        .submit-btn { width: 100%; background: var(--primary); color: #fff; padding: 12px; border: none; font-weight: 700; cursor: pointer; border-radius: 4px; margin-top: 10px; }
+        
+        .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #333; }
+        .auth-tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: 700; font-family: 'Orbitron', sans-serif; color: #888; border-bottom: 2px solid transparent; }
+        .auth-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+
+        .multi-image-preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+        .preview-box { height: 75px; background: #0a0a0c; border: 1px dashed #444; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; font-size: 12px; color: #666; text-align: center; }
+        .preview-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .pay-options { display: flex; flex-direction: column; gap: 10px; margin: 15px 0; }
+        .pay-option { background: #1c1c24; border: 1px solid #333; padding: 12px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        .pay-option:hover { border-color: var(--accent-green); }
+        .pay-option input { width: auto; }
+
+        .gateway-card { background: #0f0f14; border: 1px solid #2a2a35; padding: 15px; border-radius: 6px; margin: 15px 0; }
+        .qr-placeholder { text-align: center; padding: 15px; background: #fff; border-radius: 6px; width: 160px; margin: 10px auto; }
+        .qr-placeholder img { width: 100%; height: auto; }
+
+        #adminPanel { display: none; background: #181824; border: 2px solid var(--accent-green); padding: 25px; border-radius: 8px; margin-bottom: 30px; overflow-x: auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: #0a0a0c; border: 1px solid #333; padding: 15px; border-radius: 6px; text-align: center; }
+        .stat-card h4 { color: #888; font-size: 14px; margin-bottom: 5px; }
+        .stat-card div { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 900; color: var(--accent-green); }
+
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; min-width: 650px; }
+        .admin-table th, .admin-table td { border: 1px solid #333; padding: 10px; text-align: left; font-size: 14px; }
+        .admin-table th { background: #0a0a0c; color: var(--accent-green); }
+        
+        .btn-action { border: none; padding: 6px 10px; font-weight: 700; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 4px; margin-top: 2px; }
+        .btn-sold { background: var(--accent-yellow); color: #000; }
+        .btn-active { background: var(--accent-green); color: #000; }
+        .btn-price { background: var(--accent-blue); color: #000; }
+        .delete-btn { background: #ff3333; color: #fff; }
+        .status-pill { padding: 3px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; display: inline-block; }
+        .pill-active { background: rgba(0, 255, 136, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .pill-sold { background: rgba(255, 51, 51, 0.2); color: #ff3333; border: 1px solid #ff3333; }
+        .pill-pending { background: rgba(255, 204, 0, 0.2); color: var(--accent-yellow); border: 1px solid var(--accent-yellow); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GAMING IND</div>
+        <div class="nav-btns">
+            <span class="user-status" id="userStatus">Logged in: <span id="usernameDisplay">User</span></span>
+            <button id="authBtn" onclick="openModal('authModal')">Login</button>
+            <button id="registerBtn" onclick="openAuthModal('register')">Register</button>
+            <button onclick="openModal('sellModal')" style="border-color: var(--accent-green); color: var(--accent-green);">Sell Account</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>GAMING IND STORE</h1>
+        <p>Buy & Sell Verified Free Fire Accounts Safely</p>
+        <div class="cta-btns">
+            <button class="btn-main" onclick="document.getElementById('store').scrollIntoView();">BUY ACCOUNTS</button>
+            <button class="btn-sec" onclick="openModal('sellModal')">SELL YOUR ACCOUNT</button>
+        </div>
+    </section>
+
+    <div class="container" id="store">
+        <div class="payment-banner">
+            <h3><i class="fas fa-shield-alt"></i> DIRECT ONLINE PAYMENT GATEWAY (0762724301)</h3>
+            <div class="payment-methods">
+                <div class="payment-chip" style="color: #1a1f71;"><i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i> Card Checkout</div>
+                <div class="payment-chip" style="color: var(--accent-blue);"><i class="fas fa-mobile-alt"></i> Ez Cash Direct</div>
+                <div class="payment-chip" style="color: var(--accent-yellow);"><i class="fas fa-qrcode"></i> LANKAQR Scanner</div>
+                <div class="payment-chip" style="color: var(--accent-green);"><i class="fas fa-university"></i> Bank Slip Upload</div>
+            </div>
+        </div>
+
+        <div id="adminPanel">
+            <div class="admin-header">
+                <h2 style="font-family: Orbitron; color: var(--accent-green);"><i class="fas fa-user-shield"></i> ADVANCED ADMIN CONTROL PANEL</h2>
+                <button onclick="logoutUser()" style="background:#ff3333; color:#fff; border:none; padding:6px 12px; cursor:pointer; border-radius:4px;">Logout Admin</button>
+            </div>
+            <p style="color:#aaa; margin-bottom: 15px;">Welcome Admin Sithija (sithijakaveen@gmail.com). Live Store & Order Approvals unlocked.</p>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h4>TOTAL LISTINGS</h4>
+                    <div id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>ACTIVE ACCOUNTS</h4>
+                    <div id="statActive" style="color: var(--accent-green);">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>ORDERS PENDING APPROVAL</h4>
+                    <div id="statOrders" style="color: var(--accent-yellow);">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>SOLD OUT ACCOUNTS</h4>
+                    <div id="statSold" style="color: #ff3333;">0</div>
+                </div>
+            </div>
+
+            <h3 style="font-family: Orbitron; color: var(--accent-yellow); margin: 25px 0 10px;"><i class="fas fa-file-invoice-dollar"></i> INCOMING PAYMENTS & ORDERS (PAYMENT ACCEPT / REJECT)</h3>
+            <table class="admin-table" style="margin-bottom: 30px;">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Account Title</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Reference / Ref No</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrdersBody"></tbody>
+            </table>
+
+            <h3 style="font-family: Orbitron; color: var(--accent-blue); margin: 20px 0 10px;"><i class="fas fa-list"></i> MANAGE STORE LISTINGS</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Price (Rs)</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                        <th>Actions (Price / Status / Delete)</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+
+        <h2 style="font-family: Orbitron; margin-bottom: 20px; color: var(--primary);">AVAILABLE ACCOUNTS</h2>
+        <div class="grid" id="accountGrid"></div>
+    </div>
+
+    <!-- DIRECT IN-WEB PAYMENT GATEWAY MODAL -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('buyModal')">&times;</span>
+            <h2 style="font-family: Orbitron; color: var(--primary); margin-bottom: 10px;">DIRECT PAYMENT CHECKOUT</h2>
+            <p style="color:#aaa; font-size:14px;" id="buyAccTitle">Account Purchase</p>
+            <div class="price" id="buyAccPrice">Rs 0</div>
+            
+            <div class="pay-options" id="payMethodSelection">
+                <label class="pay-option">
+                    <input type="radio" name="payMethod" value="Card Payment" checked onclick="renderPaymentDetails('card')">
+                    <span><i class="far fa-credit-card" style="color: #00c3ff;"></i> Card Payment (Debit / Credit)</span>
+                </label>
+                <label class="pay-option">
+                    <input type="radio" name="payMethod" value="Ez Cash" onclick="renderPaymentDetails('ezcash')">
+                    <span><i class="fas fa-wallet" style="color: #ff3366;"></i> Ez Cash (0762724301)</span>
+                </label>
+                <label class="pay-option">
+                    <input type="radio" name="payMethod" value="LANKAQR Code" onclick="renderPaymentDetails('qr')">
+                    <span><i class="fas fa-qrcode" style="color: #ffcc00;"></i> LANKAQR Code Scan</span>
+                </label>
+                <label class="pay-option">
+                    <input type="radio" name="payMethod" value="Bank Transfer" onclick="renderPaymentDetails('bank')">
+                    <span><i class="fas fa-university" style="color: var(--accent-green);"></i> Bank Transfer</span>
+                </label>
+            </div>
+
+            <div id="paymentGatewayBox"></div>
+
+            <button class="submit-btn" style="background: var(--accent-green); color:#000;" onclick="submitDirectPayment()"><i class="fas fa-check-circle"></i> SUBMIT PAYMENT FOR APPROVAL</button>
+            <button class="buy-btn" onclick="confirmPurchaseWhatsApp()"><i class="fab fa-whatsapp"></i> Also Send Receipt to WhatsApp (0762724301)</button>
+        </div>
+    </div>
+
+    <!-- SELL ACCOUNT MODAL (4 PHOTOS) -->
+    <div class="modal" id="sellModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('sellModal')">&times;</span>
+            <h2 style="font-family: Orbitron; color: var(--accent-green); margin-bottom: 15px;">SELL YOUR ACCOUNT</h2>
+            <form onsubmit="submitSellForm(event)">
+                <div class="form-group"><label>Account Title/Name</label><input type="text" id="sellTitle" required placeholder="e.g. Level 82 Prime Account"></div>
+                <div class="form-group"><label>Account Details</label><textarea id="sellDetails" required placeholder="Evo guns, bundles, etc."></textarea></div>
+                <div class="form-group"><label>Selling Price (Rs)</label><input type="number" id="sellPrice" required placeholder="45000"></div>
+                
+                <div class="form-group">
+                    <label>Account Photos (Add 4 Screenshots)</label>
+                    <input type="file" id="sellPhotos" accept="image/*" multiple onchange="previewFourImages(event)">
+                    <div class="multi-image-preview">
+                        <div class="preview-box" id="p1">Photo 1</div>
+                        <div class="preview-box" id="p2">Photo 2</div>
+                        <div class="preview-box" id="p3">Photo 3</div>
+                        <div class="preview-box" id="p4">Photo 4</div>
+                    </div>
+                </div>
+
+                <div class="form-group"><label>Your WhatsApp Number</label><input type="tel" id="sellerPhone" required placeholder="07XXXXXXXX"></div>
+                <div class="form-group"><label>Bank / Payment Details (Bank / Ez Cash / QR)</label><textarea id="sellerBank" required placeholder="Bank / Ez Cash Details for receiving money..."></textarea></div>
+                <button type="submit" class="submit-btn" style="background: var(--accent-green); color: #000;">PUBLISH TO WEB & SEND TO WHATSAPP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER & LOGIN MODAL -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('authModal')">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab" onclick="switchTab('login')">LOGIN</div>
+                <div class="auth-tab" id="registerTab" onclick="switchTab('register')">REGISTER</div>
+            </div>
+
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" required placeholder="name@gmail.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="loginPass" required placeholder="Password"></div>
+                <button type="submit" class="submit-btn">LOGIN</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group"><label>Full Name</label><input type="text" id="regName" required placeholder="Your Name"></div>
+                <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="regPhone" required placeholder="0762724301"></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="regEmail" required placeholder="name@gmail.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="regPass" required placeholder="Create Password"></div>
+                <button type="submit" class="submit-btn" style="background: var(--accent-green); color: #000;">CREATE ACCOUNT</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let selectedAccount = { id: 0, title: '', price: '' };
+
+        let accounts = [
+            {
+                id: 1,
+                title: "PRIME LVL 8 | 9 EVO MAX",
+                details: "S20 All Passes | YT Pants | Arctic Blue",
+                price: 185000,
+                isSold: false,
+                photos: [
+                    "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500",
+                    "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500",
+                    "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500",
+                    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500"
+                ]
+            },
+            {
+                id: 2,
+                title: "PRIME LVL 8 | 7 EVO MAX",
+                details: "785+ Gun Skins | Criminals | Naruto Sets",
+                price: 90000,
+                isSold: false,
+                photos: [
+                    "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500",
+                    "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500",
+                    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500",
+                    "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500"
+                ]
+            }
+        ];
+
+        let pendingOrders = [
+            {
+                orderId: "ORD-9021",
+                accId: 1,
+                accTitle: "PRIME LVL 8 | 9 EVO MAX",
+                amount: 185000,
+                method: "Ez Cash",
+                refNo: "EZ-883920192",
+                status: "Pending Approval"
+            }
+        ];
+
+        let uploadedPhotos = [];
+
+        function renderAccounts() {
+            const grid = document.getElementById('accountGrid');
+            const adminBody = document.getElementById('adminTableBody');
+            const adminOrdersBody = document.getElementById('adminOrdersBody');
+            grid.innerHTML = '';
+            adminBody.innerHTML = '';
+            adminOrdersBody.innerHTML = '';
+
+            let totalAcc = accounts.length;
+            let soldAcc = accounts.filter(a => a.isSold).length;
+            let activeAcc = totalAcc - soldAcc;
+            let pendingOrdCount = pendingOrders.filter(o => o.status === "Pending Approval").length;
+
+            document.getElementById('statTotal').innerText = totalAcc;
+            document.getElementById('statActive').innerText = activeAcc;
+            document.getElementById('statSold').innerText = soldAcc;
+            document.getElementById('statOrders').innerText = pendingOrdCount;
+
+            pendingOrders.forEach((ord, index) => {
+                const tr = document.createElement('tr');
+                let pillClass = ord.status === "APPROVED" ? "pill-active" : (ord.status === "REJECTED" ? "pill-sold" : "pill-pending");
+                tr.innerHTML = `
+                    <td><strong>${ord.orderId}</strong></td>
+                    <td>${ord.accTitle}</td>
+                    <td>Rs ${Number(ord.amount).toLocaleString()}</td>
+                    <td><span style="color:var(--accent-blue); font-weight:bold;">${ord.method}</span></td>
+                    <td><code>${ord.refNo}</code></td>
+                    <td><span class="status-pill ${pillClass}">${ord.status}</span></td>
+                    <td>
+                        ${ord.status === "Pending Approval" ? `
+                            <button class="btn-action btn-active" onclick="approveOrder(${index})"><i class="fas fa-check"></i> Accept Payment</button>
+                            <button class="btn-action delete-btn" onclick="rejectOrder(${index})"><i class="fas fa-times"></i> Reject</button>
+                        ` : `<span>Done</span>`}
+                    </td>
+                `;
+                adminOrdersBody.appendChild(tr);
+            });
+
+            accounts.forEach((acc, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img-gallery">
+                        ${acc.isSold ? '<div class="sold-out-badge">SOLD OUT 🔥</div>' : ''}
+                        <div class="main-img" id="main-img-${acc.id}" style="background-image: url('${acc.photos[0]}');"></div>
+                        <div class="thumb-bar">
+                            ${acc.photos.map(p => `<div class="thumb" style="background-image: url('${p}');" onclick="changeImage(${acc.id}, '${p}')"></div>`).join('')}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${acc.title}</div>
+                        <p style="color:#aaa;">${acc.details}</p>
+                        <div class="price">Rs ${Number(acc.price).toLocaleString()}/=</div>
+                        ${acc.isSold 
+                            ? '<button class="buy-btn" style="background:#444; cursor:not-allowed;" disabled><i class="fas fa-ban"></i> SOLD OUT</button>' 
+                            : `<button class="buy-btn" onclick="openBuyModal(${acc.id}, '${acc.title}', '${acc.price}')"><i class="fas fa-credit-card"></i> Pay Online / Buy Now</button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${acc.title}</strong></td>
+                    <td>Rs ${Number(acc.price).toLocaleString()}</td>
+                    <td>${acc.isSold ? '<span class="status-pill pill-sold">SOLD OUT</span>' : '<span class="status-pill pill-active">AVAILABLE</span>'}</td>
+                    <td>${acc.details}</td>
+                    <td>
+                        <button class="btn-action btn-price" onclick="changePrice(${index})"><i class="fas fa-edit"></i> Edit Price</button>
+                        <button class="btn-action ${acc.isSold ? 'btn-active' : 'btn-sold'}" onclick="toggleSoldOut(${index})">
+                            ${acc.isSold ? '<i class="fas fa-check"></i> Make Available' : '<i class="fas fa-fire"></i> Mark Sold Out'}
+                        </button>
+                        <button class="btn-action delete-btn" onclick="deleteAccount(${index})"><i class="fas fa-trash"></i> Delete</button>
+                    </td>
+                `;
+                adminBody.appendChild(tr);
+            });
+        }
+
+        function approveOrder(index) {
+            const ord = pendingOrders[index];
+            ord.status = "APPROVED";
+            const targetAcc = accounts.find(a => a.id === ord.accId || a.title === ord.accTitle);
+            if(targetAcc) { targetAcc.isSold = true; }
+            alert(`Payment Approved for Order ${ord.orderId}! Account has been automatically marked as SOLD OUT.`);
+            renderAccounts();
+        }
+
+        function rejectOrder(index) {
+            pendingOrders[index].status = "REJECTED";
+            alert(`Payment Rejected for Order ${pendingOrders[index].orderId}.`);
+            renderAccounts();
+        }
+
+        function toggleSoldOut(index) {
+            accounts[index].isSold = !accounts[index].isSold;
+            renderAccounts();
+        }
+
+        function changePrice(index) {
+            const newPrice = prompt("Enter new price in Rs for " + accounts[index].title, accounts[index].price);
+            if (newPrice !== null && !isNaN(newPrice) && newPrice.trim() !== '') {
+                accounts[index].price = Number(newPrice);
+                renderAccounts();
+            }
+        }
+
+        function changeImage(accId, imgSrc) {
+            document.getElementById(`main-img-${accId}`).style.backgroundImage = `url('${imgSrc}')`;
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function openBuyModal(id, title, price) {
+            selectedAccount = { id, title, price };
+            document.getElementById('buyAccTitle').innerText = `Account: ${title}`;
+            document.getElementById('buyAccPrice').innerText = `Rs ${Number(price).toLocaleString()}/=`;
+            renderPaymentDetails('card');
+            openModal('buyModal');
+        }
+
+        function renderPaymentDetails(type) {
+            const box = document.getElementById('paymentGatewayBox');
+            if (type === 'card') {
+                box.innerHTML = `
+                    <div class="gateway-card">
+                        <h4 style="color:var(--accent-blue); margin-bottom:10px;"><i class="far fa-credit-card"></i> Card Details (Debit / Credit)</h4>
+                        <div class="form-group"><label>Card Number</label><input type="text" id="cardNo" placeholder="4532 •••• •••• 8901"></div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;"><label>Expiry Date</label><input type="text" id="cardExp" placeholder="MM/YY"></div>
+                            <div class="form-group" style="flex:1;"><label>CVV / CVC</label><input type="password" id="cardCvv" placeholder="123"></div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'ezcash') {
+                box.innerHTML = `
+                    <div class="gateway-card">
+                        <h4 style="color:#ff3366; margin-bottom:10px;"><i class="fas fa-mobile-alt"></i> Ez Cash Transfer (0762724301)</h4>
+                        <p style="color:#ccc; font-size:14px; margin-bottom:10px;">Send <strong>Rs ${Number(selectedAccount.price).toLocaleString()}</strong> to Ez Cash Number: <strong style="color:var(--accent-yellow);">0762724301</strong></p>
+                        <div class="form-group"><label>Transaction Ref No / Sender Mobile</label><input type="text" id="payRefNo" placeholder="e.g. EZ-9928101 or 077XXXXXXX"></div>
+                    </div>
+                `;
+            } else if (type === 'qr') {
+                box.innerHTML = `
+                    <div class="gateway-card" style="text-align:center;">
+                        <h4 style="color:var(--accent-yellow); margin-bottom:10px;"><i class="fas fa-qrcode"></i> LANKAQR Code Scan & Pay</h4>
+                        <p style="color:#ccc; font-size:13px;">Scan with any Sri Lankan Bank Mobile App (Commercial, Sampath, BOC, Dialog Genie, etc.)</p>
+                        <div class="qr-placeholder">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=0762724301-GAMING-IND-RS${selectedAccount.price}" alt="LANKAQR">
+                        </div>
+                        <div class="form-group"><label>Bank Reference / Ref Number</label><input type="text" id="payRefNo" placeholder="Enter Reference Number after paying"></div>
+                    </div>
+                `;
+            } else if (type === 'bank') {
+                box.innerHTML = `
+                    <div class="gateway-card">
+                        <h4 style="color:var(--accent-green); margin-bottom:10px;"><i class="fas fa-university"></i> Bank Account Transfer</h4>
+                        <p style="color:#ccc; font-size:13px; line-height:1.6;">
+                            Bank: Commercial Bank / BOC<br>
+                            Account No: 8009210921<br>
+                            Name: GAMING IND Store
+                        </p>
+                        <div class="form-group" style="margin-top:10px;"><label>Deposit Reference / Slip No</label><input type="text" id="payRefNo" placeholder="e.g. SLIP-449102"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function submitDirectPayment() {
+            const selectedPay = document.querySelector('input[name="payMethod"]:checked').value;
+            const refInput = document.getElementById('payRefNo') || document.getElementById('cardNo');
+            const refValue = refInput ? refInput.value : "CARD-PAID-SUCCESS";
+
+            if (!refValue) {
+                alert("Please enter the Reference Number or Card Details before submitting!");
+                return;
+            }
+
+            const newOrd = {
+                orderId: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+                accId: selectedAccount.id,
+                accTitle: selectedAccount.title,
+                amount: selectedAccount.price,
+                method: selectedPay,
+                refNo: refValue,
+                status: "Pending Approval"
+            };
+
+            pendingOrders.unshift(newOrd);
+            renderAccounts();
+
+            alert(`SUCCESS! Your payment for ${selectedAccount.title} has been submitted on-site. Order ID: ${newOrd.orderId}. Admin will review & approve your payment.`);
+            closeModal('buyModal');
+        }
+
+        function confirmPurchaseWhatsApp() {
+            const selectedPay = document.querySelector('input[name="payMethod"]:checked').value;
+            const msg = `Hello GAMING IND, I completed payment on website for:%0A- Account: ${selectedAccount.title}%0A- Price: Rs ${Number(selectedAccount.price).toLocaleString()}%0A- Payment Method: ${selectedPay}%0APlease check Admin Panel to approve payment (0762724301).`;
+            window.open(`https://wa.me/94762724301?text=${msg}`, '_blank');
+            closeModal('buyModal');
+        }
+
+        function openAuthModal(tab) {
+            openModal('authModal');
+            switchTab(tab);
+        }
+
+        function switchTab(tab) {
+            if(tab === 'login') {
+                document.getElementById('loginTab').classList.add('active');
+                document.getElementById('registerTab').classList.remove('active');
+                document.getElementById('loginForm').classList.add('active');
+                document.getElementById('registerForm').classList.remove('active');
+            } else {
+                document.getElementById('registerTab').classList.add('active');
+                document.getElementById('loginTab').classList.remove('active');
+                document.getElementById('registerForm').classList.add('active');
+                document.getElementById('loginForm').classList.remove('active');
+            }
+        }
+
+        function previewFourImages(event) {
+            const files = Array.from(event.target.files).slice(0, 4);
+            uploadedPhotos = [];
+            
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`p${i}`).innerHTML = `Photo ${i}`;
+            }
+
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhotos.push(e.target.result);
+                    document.getElementById(`p${idx + 1}`).innerHTML = `<img src="${e.target.result}">`;
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function submitSellForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('sellTitle').value;
+            const details = document.getElementById('sellDetails').value;
+            const price = document.getElementById('sellPrice').value;
+            const phone = document.getElementById('sellerPhone').value;
+            const bank = document.getElementById('sellerBank').value;
+
+            const defaultPic = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500";
+            while(uploadedPhotos.length < 4) {
+                uploadedPhotos.push(defaultPic);
+            }
+
+            accounts.unshift({
+                id: Date.now(),
+                title: title.toUpperCase(),
+                details: details,
+                price: price,
+                isSold: false,
+                photos: [...uploadedPhotos]
+            });
+            renderAccounts();
+
+            const msg = `*NEW ACCOUNT FOR SALE - GAMING IND STORE*%0A%0A` +
+                        `*Title:* ${title}%0A` +
+                        `*Price:* Rs ${price}%0A` +
+                        `*Details:* ${details}%0A` +
+                        `*Seller WhatsApp:* ${phone}%0A` +
+                        `*Seller Payment Info:* ${bank}%0A` +
+                        `*Photos:* 4 Screenshots Attached`;
+
+            alert('Account published to website! Redirecting to WhatsApp (0762724301)...');
+            window.open(`https://wa.me/94762724301?text=${msg}`, '_blank');
+
+            e.target.reset();
+            uploadedPhotos = [];
+            closeModal('sellModal');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+
+            if (email === "sithijakaveen@gmail.com" && pass === "sithija1$@") {
+                alert("Welcome Admin Sithija! Advanced Admin Control Panel Unlocked.");
+                document.getElementById('adminPanel').style.display = 'block';
+                closeModal('authModal');
+                setUserLogged("Admin Sithija");
+                document.getElementById('adminPanel').scrollIntoView();
+            } else {
+                alert("Login successful!");
+                setUserLogged(email.split('@')[0]);
+                closeModal('authModal');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            alert(`Account created successfully for ${name}! Logged in.`);
+            setUserLogged(name);
+            closeModal('authModal');
+        }
+
+        function setUserLogged(name) {
+            document.getElementById('userStatus').style.display = 'inline-block';
+            document.getElementById('usernameDisplay').innerText = name;
+            document.getElementById('authBtn').innerText = "Logout";
+            document.getElementById('authBtn').onclick = logoutUser;
+            document.getElementById('registerBtn').style.display = 'none';
+        }
+
+        function logoutUser() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('userStatus').style.display = 'none';
+            document.getElementById('authBtn').innerText = "Login";
+            document.getElementById('authBtn').onclick = function() { openAuthModal('login'); };
+            document.getElementById('registerBtn').style.display = 'inline-block';
+            alert("Logged out successfully.");
+        }
+
+        function deleteAccount(index) {
+            if(confirm("Are you sure you want to delete this listing from the website?")) {
+                accounts.splice(index, 1);
+                renderAccounts();
+            }
+        }
+
+        renderAccounts();
+    </script>
+</body>
+</html>
